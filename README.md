@@ -27,6 +27,13 @@ The settings below are taken from the [data preparation script](transformer_proj
 
 The activation sweep changes the **feed-forward layer** ([implementation](modules/feedforward.py)); the [mean-field attention function](modules/mean_field_attention.py) keeps its default ReLU activation. The [plotting script](transformer_project/plot_results.py) reports training loss per epoch and final test accuracy for each configuration.
 
+### How the evaluation runs
+
+- **One run per activation.** The [training script](transformer_project/train.py) uses the same train/test split for all five activations. It initializes a fresh model and shuffles training batches for each activation. The split seed fixes the data partition for the same input data, but the scripts do not explicitly seed PyTorch. The accuracy comparison is therefore a single-run comparison, not a multi-seed benchmark; small differences alone do not establish a stable ranking.
+- **Evaluation batch matters.** Final accuracy is computed on all held-out rows in one forward pass. With the current two-dimensional input (rows × six features), [mean-field attention](modules/mean_field_attention.py) computes a shared context across the rows, so a row's output can depend on the other rows in that pass. Changing the evaluation batch, or evaluating a single entry alone, can therefore change its output.
+
+These details follow from the current source; no new training run or accuracy measurement was performed. A reproducibility follow-up would fix training seeds, repeat each activation across several seeds, report mean accuracy and variability, and explicitly define the evaluation batching protocol.
+
 ## How to read the results
 
 The current experiment uses historical race records, including laps completed and points earned. Those values are not available before a race, so the results should not be read as pre-race forecasting performance. A follow-up experiment could use only information known before the start, hold out later races for testing, and compare the model with a simple baseline.
