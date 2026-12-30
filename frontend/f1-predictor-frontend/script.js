@@ -1,22 +1,30 @@
 /* PREDICTION DEMO */
 function predict() {
-  const driver = document.getElementById("driver").value || "Selected driver";
-  const team = document.getElementById("constructor").value || "selected team";
-  const race = document.getElementById("race").value || "selected race";
+  const driver = document.getElementById("driver").value.trim() || "Selected driver";
+  const team = document.getElementById("constructor").value.trim() || "selected team";
+  const race = document.getElementById("race").value.trim() || "selected race";
 
   const results = ["P1 🏆", "P2 🔥", "P3 ⚡", "P4 🚀", "P5 🏁"];
-  const confidence = Math.floor(Math.random() * 18) + 78;
   const randomResult = results[Math.floor(Math.random() * results.length)];
 
   const resultBox = document.getElementById("result");
+  const heading = document.createElement("span");
+  heading.className = "text-white";
+  heading.textContent = "SIMULATED EXAMPLE READY";
 
-  resultBox.innerHTML = `
-    <span class="text-white">NEURAL OUTPUT READY</span><br><br>
-    ${driver} with ${team}<br>
-    Track: ${race}<br><br>
-    <span class="text-white">Predicted Result:</span> ${randomResult}<br>
-    <span class="text-white">Confidence:</span> ${confidence}%
-  `;
+  const label = document.createElement("span");
+  label.className = "text-white";
+  label.textContent = "Example finishing position:";
+
+  // Append user input as text, never as HTML.
+  const br = () => document.createElement("br");
+  resultBox.replaceChildren(
+    heading, br(), br(),
+    driver + " with " + team, br(),
+    "Track: " + race, br(), br(),
+    label, " " + randomResult, br(),
+    "Random demo output — not a model prediction."
+  );
 
   resultBox.classList.add("result-pulse");
 
