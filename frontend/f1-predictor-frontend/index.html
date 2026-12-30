@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Neural Track - F1 Predictor</title>
+  <title>Neural Track - F1 Demo</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -22,7 +22,7 @@
 
       <nav class="hidden md:flex gap-10 font-display uppercase text-sm text-neutral-400">
         <a href="#" class="text-cyan-400 border-b border-cyan-400 pb-1">Dashboard</a>
-        <a href="#predict" class="hover:text-white">Prediction</a>
+        <a href="#predict" class="hover:text-white">Demo</a>
         <a href="#tech" class="hover:text-white">Architecture</a>
         <a href="#dev-notes" class="hover:text-white">Dev Notes</a>
         <a href="#contact" class="hover:text-white">Contact</a>
@@ -91,8 +91,8 @@
       </p>
 
       <h2 class="font-display text-6xl md:text-8xl font-black uppercase leading-none">
-        Predict the Grid<br>
-        with <span class="neon-text">Neural Precision</span>
+        Explore the Grid<br>
+        with <span class="neon-text">Neural Track</span>
       </h2>
 
       <p class="mt-8 max-w-2xl text-neutral-300 text-lg leading-8">
@@ -102,7 +102,7 @@
       </p>
 
       <div class="mt-10 flex flex-wrap gap-5">
-        <a href="#predict" class="btn-primary">Start Prediction</a>
+        <a href="#predict" class="btn-primary">Try the Demo</a>
         <a href="#tech" class="btn-secondary">Explore Tech</a>
       </div>
     </div>
@@ -118,28 +118,27 @@
         <div class="scanline absolute top-0 left-0 w-full"></div>
 
         <p class="font-display text-cyan-400 tracking-[0.3em] text-xs uppercase mb-6">
-          Live Predictor
+          Interactive Prototype
         </p>
 
         <h3 class="font-display text-3xl font-bold uppercase mb-4">
-          Real-Time Grid Positioning
+          Formula 1 Interface Demo
         </h3>
 
         <p class="text-neutral-400 leading-7">
-          A clean frontend interface for an F1 prediction system using historical race data,
-          drivers, constructors and a Transformer-based AI model.
+          A browser interface for exploring driver, team and race inputs. Results are randomly simulated for this frontend demo; the PyTorch model is not connected.
         </p>
       </div>
 
       <div class="glass p-8 float-card">
         <p class="font-display text-neutral-500 tracking-[0.3em] text-xs uppercase mb-4">
-          Model Status
+          Demo Status
         </p>
 
         <h3 class="font-display text-5xl neon-text font-black">READY</h3>
 
         <p class="text-neutral-400 mt-4">
-          Frontend connected. Backend comes next.
+          Standalone frontend. No live model or backend connection.
         </p>
       </div>
     </section>
@@ -147,12 +146,14 @@
     <!-- PREDICTION -->
     <section id="predict" class="glass p-8 mb-20 reveal">
       <p class="font-display text-cyan-400 tracking-[0.3em] text-xs uppercase mb-4">
-        Prediction Module
+        Simulation Module
       </p>
 
       <h3 class="font-display text-4xl font-bold uppercase mb-8">
-        Make a Prediction
+        Try a Simulated Result
       </h3>
+
+      <p class="text-neutral-400 mb-5">Demo only: results are random examples, not race forecasts or model confidence scores.</p>
 
       <form onsubmit="event.preventDefault(); predict();" class="grid md:grid-cols-3 gap-5">
         <input id="driver" placeholder="Driver: Lewis Hamilton" class="input-field">
@@ -160,12 +161,12 @@
         <input id="race" placeholder="Race: Monaco GP" class="input-field">
 
         <button class="md:col-span-3 btn-submit">
-          Predict Result
+          Generate Example
         </button>
       </form>
 
-      <div id="result" class="result-box">
-        Waiting for prediction...
+      <div id="result" class="result-box" role="status" aria-live="polite">
+        Waiting for a demo input...
       </div>
     </section>
 
@@ -178,7 +179,7 @@
 
       <a href="#dev-notes" class="glass glass-hover p-8 block">
         <h4 class="font-display text-2xl font-bold uppercase mb-4">Transformer</h4>
-        <p class="text-neutral-400">Attention-based architecture powering predictions.</p>
+        <p class="text-neutral-400">Attention-based architecture studied in the separate PyTorch project.</p>
       </a>
 
       <a href="https://github.com/hidayakettani" target="_blank" class="glass glass-hover p-8 block">
